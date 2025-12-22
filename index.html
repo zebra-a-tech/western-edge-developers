@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Western Edge Developers | Construction & Event Services</title>
+    <meta name="description" content="Expert building, plumbing, electrical solutions, and event services in Cape Town. Quality construction and event services with professionalism and attention to detail.">
+    <meta name="keywords" content="construction, plumbing, electrical, waterproofing, building, renovations, cleaning, catering, event hire, nursery, Cape Town, South Africa, Western Cape">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* ===== CSS Variables - Construction Theme ===== */
+        :root {
+            --primary-white: #ffffff;
+            --accent-red: #e63946;
+            --accent-yellow: #ffd166;
+            --neutral-black: #2d2d2d;
+            --neutral-dark: #1a1a1a;
+            --neutral-light: #f8f9fa;
+            --neutral-gray: #e9ecef;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-heavy: 0 8px 24px rgba(0, 0, 0, 0.12);
+            --transition: all 0.3s ease;
+        }
+        
+        /* ===== Base Styles ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: var(--neutral-black);
+            background-color: var(--primary-white);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--neutral-black);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section {
+            padding: 5rem 0;
+        }
+        
+        /* ===== Logo Styles - FIXED ===== */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            background: linear-gradient(135deg, var(--accent-red) 0%, #c1121f 100%);
+            color: var(--primary-white);
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 2rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            border: 2px solid var(--accent-yellow);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--neutral-black);
+            line-height: 1.2;
+        }
+        
+        .logo-text span {
+            color: var(--accent-red);
+            display: block;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+        
+        /* ===== Header & Navigation ===== */
+        header {
+            background-color: var(--primary-white);
+            color: var(--neutral-black);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            border-bottom: 3px solid var(--accent-yellow);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: var(--neutral-black);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            font-size: 1rem;
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        nav a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: var(--accent-red);
+            transition: var(--transition);
+        }
+        
+        nav a:hover {
+            color: var(--accent-red);
+        }
+        
+        nav a:hover:after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--neutral-black);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* ===== Hero Section ===== */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--primary-white);
+            padding: 6rem 0;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            color: var(--primary-white);
+            margin-bottom: 1.5rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            color: #f0f0f0;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent-red);
+            color: var(--primary-white);
+            padding: 14px 32px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            border: 2px solid var(--accent-red);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .cta-button:hover {
+            background-color: transparent;
+            color: var(--accent-red);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .cta-button.secondary {
+            background-color: transparent;
+            color: var(--primary-white);
+            border: 2px solid var(--primary-white);
+        }
+        
+        .cta-button.secondary:hover {
+            background-color: var(--primary-white);
+            color: var(--neutral-black);
+        }
+        
+        /* ===== WhatsApp Float Button - FIXED ===== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: var(--primary-white);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            z-index: 999;
+            transition: var(--transition);
+            text-decoration: none;
+            border: 3px solid var(--primary-white);
+        }
+        
+        .whatsapp-float:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+        }
+        
+        .whatsapp-float span {
+            position: absolute;
+            right: 70px;
+            background-color: #25D366;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            font-weight: 600;
+        }
+        
+        .whatsapp-float:hover span {
+            opacity: 1;
+        }
+        
+        /* ===== Section Titles ===== */
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-red);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* ===== About Section - FIXED ===== */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow-heavy);
+            position: relative;
+            border: 3px solid var(--accent-yellow);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s;
+        }
+        
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        .image-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: var(--accent-red);
+            color: var(--primary-white);
+            padding: 8px 15px;
+            border-radius: 4px;
+            font-weight: 600;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* ===== Services Section ===== */
+        .services {
+            background-color: var(--neutral-light);
+            border-top: 5px solid var(--accent-yellow);
+            border-bottom: 5px solid var(--accent-yellow);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .service-card {
+            background-color: var(--primary-white);
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-top: 4px solid var(--accent-red);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-heavy);
+        }
+        
+        .service-icon {
+            background-color: var(--neutral-black);
+            color: var(--accent-yellow);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            transition: var(--transition);
+            border: 3px solid var(--accent-red);
+        }
+        
+        .service-card:hover .service-icon {
+            background-color: var(--accent-red);
+            color: var(--primary-white);
+            transform: rotate(15deg);
+        }
+        
+        /* ===== Gallery Section ===== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .gallery-item {
+            border-radius: 8px;
+            overflow: hidden;
+            height: 280px;
+            position: relative;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--neutral-gray);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+            color: var(--primary-white);
+            padding: 1.5rem;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .project-tag {
+            display: inline-block;
+            background-color: var(--accent-yellow);
+            color: var(--neutral-black);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+        
+        /* ===== Testimonials ===== */
+        .testimonials {
+            background-color: var(--neutral-light);
+        }
+        
+        .testimonials-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .testimonial {
+            background-color: var(--primary-white);
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            margin: 1rem;
+            position: relative;
+            border-left: 5px solid var(--accent-red);
+        }
+        
+        .testimonial:before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 5rem;
+            color: var(--accent-yellow);
+            opacity: 0.3;
+            font-family: Georgia, serif;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--neutral-black);
+        }
+        
+        .testimonial-rating {
+            color: var(--accent-yellow);
+            margin-bottom: 1rem;
+        }
+        
+        /* ===== Contact Section ===== */
+        .contact {
+            background-color: var(--neutral-black);
+            color: var(--primary-white);
+            border-top: 5px solid var(--accent-red);
+        }
+        
+        .contact .section-title {
+            color: var(--primary-white);
+        }
+        
+        .contact .section-title:after {
+            background-color: var(--accent-yellow);
+        }
+        
+        .contact-container {
+            display: flex;
+            gap: 4rem;
+        }
+        
+        .contact-info {
+            flex: 1;
+        }
+        
+        .contact-form {
+            flex: 1;
+        }
+        
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-icon {
+            background-color: var(--accent-yellow);
+            color: var(--neutral-black);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-weight: bold;
+        }
+        
+        /* ===== Contact Methods - FIXED ===== */
+        .contact-methods {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 12px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            color: var(--primary-white);
+            transition: var(--transition);
+            border: 1px solid transparent;
+            font-weight: 600;
+            min-width: 180px;
+        }
+        
+        .contact-method:hover {
+            background-color: var(--accent-red);
+            transform: translateY(-3px);
+            border-color: var(--accent-yellow);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .contact-method i {
+            font-size: 1.1rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 4px;
+            border: 1px solid #555;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: #333;
+            color: var(--primary-white);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-yellow);
+            box-shadow: 0 0 0 2px rgba(255, 209, 102, 0.2);
+        }
+        
+        .submit-btn {
+            background-color: var(--accent-red);
+            color: var(--primary-white);
+            border: none;
+            padding: 14px 30px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            font-size: 1rem;
+            border: 2px solid transparent;
+        }
+        
+        .submit-btn:hover {
+            background-color: #c1121f;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border-color: var(--accent-yellow);
+        }
+        
+        /* ===== Business Hours ===== */
+        .hours-table {
+            width: 100%;
+            margin-top: 1rem;
+            border-collapse: collapse;
+        }
+        
+        .hours-table td {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .hours-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .hours-table td:last-child {
+            text-align: right;
+            font-weight: 600;
+            color: var(--accent-yellow);
+        }
+        
+        /* ===== Map ===== */
+        .map-container {
+            margin-top: 2rem;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--accent-yellow);
+        }
+        
+        .map-placeholder {
+            background: linear-gradient(135deg, #333 0%, #444 100%);
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-white);
+            flex-direction: column;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        /* ===== Footer ===== */
+        footer {
+            background-color: var(--neutral-dark);
+            color: var(--neutral-gray);
+            padding: 3rem 0 1.5rem;
+            border-top: 3px solid var(--accent-red);
+        }
+        
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-logo {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-links {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .footer-links h4 {
+            color: var(--primary-white);
+            margin-bottom: 1.2rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-links h4:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--accent-yellow);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.7rem;
+        }
+        
+        .footer-links a {
+            color: var(--neutral-gray);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-yellow);
+            padding-left: 5px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--primary-white);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .social-link:hover {
+            background-color: var(--accent-red);
+            color: var(--primary-white);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #444;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        /* ===== Stats Section ===== */
+        .stats {
+            background-color: var(--neutral-black);
+            color: var(--primary-white);
+            padding: 4rem 0;
+            border-top: 5px solid var(--accent-yellow);
+            border-bottom: 5px solid var(--accent-yellow);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+        
+        .stat-item {
+            padding: 1.5rem;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent-red);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        /* ===== Year Established Section ===== */
+        .year-established {
+            background: linear-gradient(135deg, var(--accent-red) 0%, #c1121f 100%);
+            color: var(--primary-white);
+            padding: 3rem 0;
+            text-align: center;
+            margin: 2rem 0;
+        }
+        
+        .year-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+        
+        .year-icon {
+            font-size: 3rem;
+            color: var(--accent-yellow);
+        }
+        
+        .year-text {
+            text-align: left;
+        }
+        
+        .year-number {
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--accent-yellow);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* ===== Leadership Section ===== */
+        .leadership-section {
+            background-color: var(--neutral-light);
+            padding: 4rem 0;
+        }
+        
+        .leadership-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .leader-card {
+            background-color: var(--primary-white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+            border-top: 4px solid var(--accent-red);
+        }
+        
+        .leader-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-heavy);
+        }
+        
+        .leader-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-red) 0%, #c1121f 100%);
+            color: var(--primary-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2.5rem;
+            border: 3px solid var(--accent-yellow);
+        }
+        
+        .leader-name {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--neutral-black);
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+        
+        .leader-title {
+            color: var(--accent-red);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        /* ===== Responsive Design ===== */
+        @media (max-width: 992px) {
+            .about-content, .contact-container {
+                flex-direction: column;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cta-button {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+            
+            .year-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .year-text {
+                text-align: center;
+            }
+            
+            .contact-method {
+                min-width: 150px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav ul {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                flex-direction: column;
+                background-color: var(--primary-white);
+                width: 100%;
+                text-align: center;
+                padding: 2rem 0;
+                gap: 1.5rem;
+                transition: right 0.3s;
+                box-shadow: var(--shadow-heavy);
+                z-index: 999;
+                border-top: 3px solid var(--accent-red);
+            }
+            
+            nav ul.active {
+                right: 0;
+            }
+            
+            .hero {
+                padding: 4rem 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section {
+                padding: 3rem 0;
+            }
+            
+            .whatsapp-float {
+                width: 55px;
+                height: 55px;
+                font-size: 2rem;
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .whatsapp-float span {
+                right: 65px;
+                font-size: 0.8rem;
+                padding: 8px 12px;
+            }
+            
+            .logo-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.8rem;
+            }
+            
+            .logo-text {
+                font-size: 1.5rem;
+            }
+            
+            .logo-text span {
+                font-size: 0.9rem;
+            }
+            
+            .year-number {
+                font-size: 3rem;
+            }
+            
+            .contact-method {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo-icon {
+                width: 45px;
+                height: 45px;
+                font-size: 1.6rem;
+            }
+            
+            .logo-text {
+                font-size: 1.3rem;
+            }
+            
+            .logo-text span {
+                font-size: 0.8rem;
+            }
+            
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                font-size: 1.8rem;
+            }
+        }
+        
+        /* ===== Animations ===== */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s ease-out;
+        }
+        
+        /* ===== Notification ===== */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background-color: var(--accent-red);
+            color: var(--primary-white);
+            padding: 1rem 1.5rem;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            z-index: 1001;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            max-width: 300px;
+            border-left: 5px solid var(--accent-yellow);
+        }
+        
+        .notification.show {
+            display: flex;
+            animation: fadeIn 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <!-- WhatsApp Float Button - FIXED -->
+    <a href="https://wa.me/27665669554?text=Hello%20Western%20Edge%20Developers%2C%20I%20would%20like%20to%20inquire%20about%20your%20services" class="whatsapp-float" target="_blank" title="Message us on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+        <span>Message us on WhatsApp</span>
+    </a>
+    
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">WED</div>
+                <div class="logo-text">Western Edge<span>Developers</span></div>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#leadership">Leadership</a></li>
+                    <li><a href="#gallery">Projects</a></li>
+                    <li><a href="#testimonials">Reviews</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero fade-in">
+        <div class="container">
+            <h1>Quality Construction & Event Services in Cape Town</h1>
+            <p>Expert building, plumbing, electrical solutions, and complete event services for all your construction and celebration needs. We deliver exceptional craftsmanship with attention to detail and commitment to excellence.</p>
+            <div class="cta-buttons">
+                <a href="#contact" class="cta-button">Get a Free Quote</a>
+                <a href="tel:+27665669554" class="cta-button secondary">
+                    <i class="fas fa-phone"></i> Call Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Projects Completed</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">1+</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Client Satisfaction</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Emergency Service</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Year Established Section -->
+    <section class="year-established fade-in">
+        <div class="container">
+            <div class="year-content">
+                <div class="year-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="year-text">
+                    <div class="year-number">2024</div>
+                    <h3>Year Established</h3>
+                    <p>Building dreams and creating memories since our foundation in 2024. We bring fresh energy and modern solutions to every project.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">About Western Edge Developers</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Building Excellence & Creating Memories</h3>
+                    <p>At Western Edge Developers, we specialise in comprehensive building and renovation services while also providing exceptional event solutions. Our skilled team brings expertise in construction, plumbing, electrical installations, and event planning to every project.</p>
+                    <p>We believe that construction is an opportunity to showcase creativity and intelligence in the built environment, while our event services help create unforgettable memories for special occasions.</p>
+                    <p>Based in Cape Town, South Africa, we serve the Western Cape region with reliable, professional construction and event services.</p>
+                    
+                    <!-- FIXED CONTACT METHODS -->
+                    <div class="contact-methods" style="margin-top: 2rem;">
+                        <a href="tel:+27665669554" class="contact-method">
+                            <i class="fas fa-phone"></i> Call Primary
+                        </a>
+                        <a href="tel:+27656677916" class="contact-method">
+                            <i class="fas fa-phone"></i> Call Secondary
+                        </a>
+                        <a href="mailto:westernedgedevelopers@protonmail.com" class="contact-method">
+                            <i class="fas fa-envelope"></i> Email Us
+                        </a>
+                        <a href="https://wa.me/27665669554?text=Hello%20Western%20Edge%20Developers%2C%20I%20would%20like%20to%20inquire%20about%20your%20services" class="contact-method" target="_blank">
+                            <i class="fab fa-whatsapp"></i> WhatsApp
+                        </a>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Western Edge Developers Team at Construction Site">
+                    <div class="image-badge">Since 2024</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section services">
+        <div class="container">
+            <h2 class="section-title">Our Comprehensive Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Building & Renovations</h3>
+                    <p>Complete construction and renovation services from concept to completion. We handle residential and commercial projects with precision and expertise.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-faucet"></i>
+                    </div>
+                    <h3>Plumbing Solutions</h3>
+                    <p>Professional plumbing installations, repairs, and maintenance. We ensure efficient water systems with quality materials and workmanship.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Electrical Installations</h3>
+                    <p>Safe and reliable electrical systems installed by certified electricians. From wiring to fixtures, we ensure code compliance and safety.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-house-flood-water"></i>
+                    </div>
+                    <h3>Waterproofing</h3>
+                    <p>Comprehensive waterproofing solutions to protect your property from moisture damage. We use advanced techniques and materials for lasting protection.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-broom"></i>
+                    </div>
+                    <h3>Cleaning Services</h3>
+                    <p>Professional cleaning services for homes, offices, and construction sites. Post-construction cleanup, deep cleaning, and regular maintenance.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Catering Services</h3>
+                    <p>Complete catering solutions for weddings, corporate events, and private parties. Custom menus prepared by professional chefs.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-chair"></i>
+                    </div>
+                    <h3>Chair & Table Hire</h3>
+                    <p>Quality chairs, tables, and event furniture for all occasions. Perfect for weddings, parties, corporate events, and celebrations.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-baby"></i>
+                    </div>
+                    <h3>Nursery Services</h3>
+                    <p>Professional childcare and nursery services for all ages. Safe, nurturing environments for infants and children during your events.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leadership Section -->
+    <section id="leadership" class="section leadership-section">
+        <div class="container">
+            <h2 class="section-title">Our Leadership Team</h2>
+            <div class="leadership-grid">
+                <div class="leader-card">
+                    <div class="leader-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3 class="leader-name">Siphokuhle</h3>
+                    <div class="leader-title">Director</div>
+                    <p>With extensive experience in construction management and strategic planning, Siphokuhle oversees all operational aspects of our projects, ensuring quality and efficiency in every endeavor.</p>
+                </div>
+                <div class="leader-card">
+                    <div class="leader-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3 class="leader-name">Passmore</h3>
+                    <div class="leader-title">Chief Executive Officer</div>
+                    <p>As the visionary leader, Passmore drives the company's growth strategy and ensures we deliver exceptional value to our clients while maintaining our commitment to excellence and innovation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="section">
+        <div class="container">
+            <h2 class="section-title">Our Projects & Events</h2>
+            <p style="text-align: center; margin-bottom: 3rem; max-width: 800px; margin-left: auto; margin-right: auto;">Creating Lasting Impressions: A Visual Tour of Western Edge Developers' Building Projects and Event Services</p>
+            <div class="gallery-grid">
+                <!-- Modern Residential Building -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Modern Residential Building">
+                    <div class="gallery-overlay">
+                        <h4>Modern Residential Building</h4>
+                        <p>Contemporary architectural design with clean lines</p>
+                        <span class="project-tag">Construction</span>
+                    </div>
+                </div>
+                <!-- Event Setup -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Event Setup with Chairs and Tables">
+                    <div class="gallery-overlay">
+                        <h4>Event Setup</h4>
+                        <p>Complete event setup with quality chairs and tables</p>
+                        <span class="project-tag">Event Services</span>
+                    </div>
+                </div>
+                <!-- Plumbing Installation -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Plumbing Installation">
+                    <div class="gallery-overlay">
+                        <h4>Plumbing Installation</h4>
+                        <p>Professional plumbing work with modern fixtures</p>
+                        <span class="project-tag">Plumbing</span>
+                    </div>
+                </div>
+                <!-- Catering Service -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Catering Service">
+                    <div class="gallery-overlay">
+                        <h4>Catering Service</h4>
+                        <p>Professional catering for events and functions</p>
+                        <span class="project-tag">Catering</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="section testimonials">
+        <div class="container">
+            <h2 class="section-title">Satisfied Customer Reviews</h2>
+            <p style="text-align: center; margin-bottom: 3rem;">See What Our Clients Are Saying About Western Edge Developers</p>
+            <div class="testimonials-slider">
+                <div class="testimonial" id="currentTestimonial">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Western Edge Developers not only transformed our home but also helped us organize our corporate event. Their construction work was flawless, and their event services were exceptional. They provided everything from chairs and tables to catering and cleaning."</p>
+                    <p class="testimonial-author">- Sarah Johnson, Cape Town</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Better yet, see us in person!</h3>
+                    <p>We stay in constant communication with our customers until the job is done. To get a free quote, or if you have questions or special requests, just drop us a line.</p>
+                    
+                    <div class="contact-detail">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h4>Our Location</h4>
+                            <p>543 Nokwazi Square, Village 2 North, Cape Town, 7784, South Africa</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-detail">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div>
+                            <h4>Business Hours</h4>
+                            <table class="hours-table">
+                                <tr>
+                                    <td>Monday - Friday</td>
+                                    <td>8:30 AM – 5:00 PM</td>
+                                </tr>
+                                <tr>
+                                    <td>Saturday</td>
+                                    <td>8:30 AM – 1:00 PM</td>
+                                </tr>
+                                <tr>
+                                    <td>Sunday</td>
+                                    <td>Emergency Only</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-detail">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h4>Phone & Email</h4>
+                            <p><strong>Primary:</strong> +27 66 566 9554</p>
+                            <p><strong>Secondary:</strong> +27 65 667 7916</p>
+                            <p><strong>Email:</strong> westernedgedevelopers@protonmail.com</p>
+                            <p><strong>Emergency:</strong> Available 24/7</p>
+                        </div>
+                    </div>
+                    
+                    <!-- FIXED CONTACT METHODS IN CONTACT SECTION -->
+                    <div class="contact-methods">
+                        <a href="tel:+27665669554" class="contact-method">
+                            <i class="fas fa-phone"></i> Call Primary
+                        </a>
+                        <a href="tel:+27656677916" class="contact-method">
+                            <i class="fas fa-phone"></i> Call Secondary
+                        </a>
+                        <a href="https://wa.me/27665669554?text=Hello%20Western%20Edge%20Developers%2C%20I%20would%20like%20to%20inquire%20about%20your%20services" class="contact-method" target="_blank">
+                            <i class="fab fa-whatsapp"></i> WhatsApp
+                        </a>
+                        <a href="mailto:westernedgedevelopers@protonmail.com" class="contact-method">
+                            <i class="fas fa-envelope"></i> Email Us
+                        </a>
+                    </div>
+                    
+                    <div class="map-container">
+                        <div class="map-placeholder">
+                            <i class="fas fa-map-marked-alt" style="font-size: 3rem; margin-bottom: 1rem; color: var(--accent-yellow);"></i>
+                            <div style="text-align: center;">
+                                <h4 style="color: var(--accent-yellow);">Our Location</h4>
+                                <p>543 Nokwazi Square, Cape Town, 7784</p>
+                                <a href="https://maps.google.com/?q=543+Nokwazi+Square,+Cape+Town,+7784,+South+Africa" target="_blank" style="color: var(--accent-yellow); font-weight: 600; text-decoration: none;">
+                                    <i class="fas fa-map-marker-alt"></i> View on Google Maps
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Get Your Free Quote</h3>
+                    <form id="quoteForm">
+                        <div class="form-group">
+                            <input type="text" class="form-control" id="name" placeholder="Your Full Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" class="form-control" id="email" placeholder="Your Email Address" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" class="form-control" id="phone" placeholder="Your Phone Number" required>
+                        </div>
+                        <div class="form-group">
+                            <select class="form-control" id="service" required>
+                                <option value="" disabled selected>Select Service Required</option>
+                                <option value="building">Building & Renovations</option>
+                                <option value="plumbing">Plumbing Solutions</option>
+                                <option value="electrical">Electrical Installations</option>
+                                <option value="waterproofing">Waterproofing</option>
+                                <option value="cleaning">Cleaning Services</option>
+                                <option value="catering">Catering Services</option>
+                                <option value="hire">Chair & Table Hire</option>
+                                <option value="nursery">Nursery Services</option>
+                                <option value="multiple">Multiple Services</option>
+                                <option value="emergency">Emergency Service</option>
+                                <option value="consultation">Free Consultation</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <textarea class="form-control" id="message" rows="5" placeholder="Project/Event Details (size, location, timeline, etc.)" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label style="color: var(--primary-white); display: block; margin-bottom: 5px;">Preferred Contact Method:</label>
+                            <div style="display: flex; gap: 15px;">
+                                <label style="color: var(--primary-white);">
+                                    <input type="radio" name="contactMethod" value="phone" checked> Phone
+                                </label>
+                                <label style="color: var(--primary-white);">
+                                    <input type="radio" name="contactMethod" value="whatsapp"> WhatsApp
+                                </label>
+                                <label style="color: var(--primary-white);">
+                                    <input type="radio" name="contactMethod" value="email"> Email
+                                </label>
+                            </div>
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-paper-plane"></i> Request Free Quote
+                        </button>
+                    </form>
+                    <p style="margin-top: 1rem; font-size: 0.9rem; text-align: center; color: rgba(255,255,255,0.8);">We'll respond within 2 hours during business hours</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-logo">
+                    <div class="logo" style="justify-content: flex-start; margin-bottom: 1rem;">
+                        <div class="logo-icon">WED</div>
+                        <div class="logo-text">Western Edge<span>Developers</span></div>
+                    </div>
+                    <p>Quality construction and event services with expertise in building, plumbing, electrical installations, waterproofing, cleaning, catering, furniture hire, and nursery services. Serving the Western Cape region with excellence.</p>
+                    <p style="margin-top: 1rem; font-style: italic; color: var(--accent-yellow);">"Construction is an opportunity to showcase creativity and intelligence in the built environment."</p>
+                    <p style="margin-top: 0.5rem;"><strong>Leadership Team:</strong></p>
+                    <p style="margin-top: 0.3rem;"><strong>Siphokuhle</strong> - Director</p>
+                    <p style="margin-top: 0.3rem;"><strong>Passmore</strong> - Chief Executive Officer</p>
+                    
+                    <div class="social-links">
+                        <a href="#" class="social-link" title="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link" title="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://wa.me/27665669554" class="social-link" title="WhatsApp" target="_blank">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#services">Our Services</a></li>
+                        <li><a href="#leadership">Leadership</a></li>
+                        <li><a href="#gallery">Project Gallery</a></li>
+                        <li><a href="#testimonials">Customer Reviews</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Our Services</h4>
+                    <ul>
+                        <li><a href="#services">Building & Renovations</a></li>
+                        <li><a href="#services">Plumbing Solutions</a></li>
+                        <li><a href="#services">Electrical Installations</a></li>
+                        <li><a href="#services">Waterproofing</a></li>
+                        <li><a href="#services">Cleaning Services</a></li>
+                        <li><a href="#services">Catering Services</a></li>
+                        <li><a href="#services">Chair & Table Hire</a></li>
+                        <li><a href="#services">Nursery Services</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt" style="margin-right: 8px; color: var(--accent-yellow);"></i> 543 Nokwazi Square, Cape Town</li>
+                        <li><i class="fas fa-phone" style="margin-right: 8px; color: var(--accent-yellow);"></i> +27 66 566 9554</li>
+                        <li><i class="fas fa-phone" style="margin-right: 8px; color: var(--accent-yellow);"></i> +27 65 667 7916</li>
+                        <li><i class="fas fa-envelope" style="margin-right: 8px; color: var(--accent-yellow);"></i> westernedgedevelopers@protonmail.com</li>
+                        <li><i class="fab fa-whatsapp" style="margin-right: 8px; color: var(--accent-yellow);"></i> WhatsApp Available</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>Copyright © <span id="currentYear">2024</span> Western Edge Developers - All Rights Reserved.</p>
+                <p style="margin-top: 0.5rem;">Best service provider in Western Cape for all building projects and event services.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <div>
+            <strong>Quote Request Sent!</strong>
+            <div style="font-size: 0.9rem;">We'll contact you within 2 hours</div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Form submission with validation
+        const quoteForm = document.getElementById('quoteForm');
+        const notification = document.getElementById('notification');
+        
+        quoteForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const service = document.getElementById('service').value;
+            const message = document.getElementById('message').value;
+            const contactMethod = document.querySelector('input[name="contactMethod"]:checked').value;
+            
+            // Simple validation
+            if (!name || !email || !phone || !service || !message) {
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            // Phone validation for South Africa
+            const phoneRegex = /^(\+27|0)[0-9]{9}$/;
+            if (!phoneRegex.test(phone.replace(/\s/g, ''))) {
+                showNotification('Please enter a valid South African phone number', 'error');
+                return;
+            }
+            
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showNotification('Please enter a valid email address', 'error');
+                return;
+            }
+            
+            // Prepare WhatsApp message
+            const whatsappMessage = `New Quote Request:%0A%0AName: ${name}%0AEmail: ${email}%0APhone: ${phone}%0AService: ${service}%0AContact Method: ${contactMethod}%0A%0AMessage:%0A${message}`;
+            
+            // Send to WhatsApp (primary number)
+            const whatsappNumber = '+27665669554';
+            window.open(`https://wa.me/${whatsappNumber}?text=${whatsappMessage}`, '_blank');
+            
+            // Show success notification
+            showNotification('Quote request sent! We will contact you via ' + contactMethod, 'success');
+            
+            // Reset form after 1 second
+            setTimeout(() => {
+                quoteForm.reset();
+                // Reset radio button to default
+                document.querySelector('input[name="contactMethod"][value="phone"]').checked = true;
+            }, 1000);
+        });
+        
+        // Notification function
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const icon = notification.querySelector('i');
+            const strong = notification.querySelector('strong');
+            const div = notification.querySelector('div > div');
+            
+            // Set notification content
+            strong.textContent = type === 'success' ? 'Success!' : 'Error!';
+            div.textContent = message;
+            
+            // Set icon based on type
+            icon.className = type === 'success' ? 'fas fa-check-circle' : 'fas fa-exclamation-circle';
+            
+            // Show notification
+            notification.classList.add('show');
+            
+            // Hide after 5 seconds
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 5000);
+        }
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Testimonial rotation
+        let currentTestimonialIndex = 0;
+        const testimonials = [
+            {
+                text: "Western Edge Developers not only transformed our home but also helped us organize our corporate event. Their construction work was flawless, and their event services were exceptional. They provided everything from chairs and tables to catering and cleaning.",
+                author: "Sarah Johnson, Cape Town",
+                rating: 5
+            },
+            {
+                text: "The plumbing work they did on our new construction was exceptional. Their team was professional, punctual, and cleaned up thoroughly after completing the job. Highly recommended!",
+                author: "Michael Peters, Durbanville",
+                rating: 5
+            },
+            {
+                text: "We hired Western Edge Developers for our corporate event. Their catering was exceptional and their chair/table setup was perfect. The nursery service they provided for our employees' children was a huge relief!",
+                author: "Thandiwe Ndlovu, Bellville",
+                rating: 5
+            },
+            {
+                text: "After a bad experience with another contractor, Western Edge Developers came in and fixed everything. Their comprehensive services from construction to cleaning made our renovation project stress-free. Professional, reliable, and fairly priced.",
+                author: "James Wilson, Somerset West",
+                rating: 5
+            }
+        ];
+        
+        function rotateTestimonial() {
+            const testimonialElement = document.getElementById('currentTestimonial');
+            const textElement = testimonialElement.querySelector('.testimonial-text');
+            const authorElement = testimonialElement.querySelector('.testimonial-author');
+            const ratingElement = testimonialElement.querySelector('.testimonial-rating');
+            
+            // Add fade out effect
+            testimonialElement.style.opacity = '0.5';
+            
+            setTimeout(() => {
+                currentTestimonialIndex = (currentTestimonialIndex + 1) % testimonials.length;
+                const testimonial = testimonials[currentTestimonialIndex];
+                
+                textElement.textContent = testimonial.text;
+                authorElement.textContent = `- ${testimonial.author}`;
+                
+                // Update rating stars
+                ratingElement.innerHTML = '';
+                for (let i = 0; i < testimonial.rating; i++) {
+                    ratingElement.innerHTML += '<i class="fas fa-star"></i>';
+                }
+                
+                // Add fade in effect
+                testimonialElement.style.opacity = '1';
+            }, 300);
+        }
+        
+        // Rotate testimonials every 8 seconds
+        setInterval(rotateTestimonial, 8000);
+        
+        // Add fade-in animation on scroll
+        function checkFade() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('active');
+                }
+            });
+        }
+        
+        // Initial check on load
+        window.addEventListener('load', checkFade);
+        // Check on scroll
+        window.addEventListener('scroll', checkFade);
+        
+        // Update copyright year automatically
+        document.addEventListener('DOMContentLoaded', function() {
+            const year = new Date().getFullYear();
+            const yearElement = document.getElementById('currentYear');
+            if (yearElement) {
+                yearElement.textContent = year;
+            }
+        });
+        
+        // Add WhatsApp click tracking
+        document.querySelectorAll('a[href*="whatsapp"]').forEach(link => {
+            link.addEventListener('click', function() {
+                // In a real app, you would send this to analytics
+                console.log('WhatsApp link clicked:', this.href);
+            });
+        });
+    </script>
+</body>
+</html>
